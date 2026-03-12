@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino 1488</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        
+        .container {
+            max-width: 400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        h1 span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .balance-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .balance-amount {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 15px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .game-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .game-icon {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .game-title {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .game-multiplier {
+            color: #667eea;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .bet-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .bet-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .bet-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .bet-preset {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .play-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .choice-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .choice-button {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .choice-button.heads {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1a1a2e;
+        }
+        
+        .choice-button.tails {
+            background: linear-gradient(135deg, #C0C0C0, #808080);
+            color: white;
+        }
+        
+        .result-area {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .result-emoji {
+            font-size: 60px;
+            margin-bottom: 10px;
+            animation: bounce 0.5s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .result-title {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .result-details {
+            color: #667eea;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .back-button {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            color: white;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Анимация для слотов */
+        .slot-machine {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .slot-reel {
+            width: 70px;
+            height: 90px;
+            background: #2a2a4a;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            animation: spinSlot 0.3s ease;
+        }
+        
+        @keyframes spinSlot {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(360deg); }
+        }
+        
+        /* Анимация для русской рулетки */
+        .roulette-animation {
+            margin: 20px 0;
+            position: relative;
+            height: 150px;
+        }
+        
+        .gun {
+            font-size: 60px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: gunShake 0.5s ease infinite;
+        }
+        
+        @keyframes gunShake {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(-50%) rotate(10deg); }
+            75% { transform: translateX(-50%) rotate(-10deg); }
+        }
+        
+        .bullet-chamber {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 80px;
+        }
+        
+        .chamber {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #444;
+            border: 2px solid #666;
+            transition: all 0.3s;
+        }
+        
+        .chamber.active {
+            background: #ff4444;
+            border-color: #ff0000;
+            animation: chamberPulse 0.5s ease;
+            box-shadow: 0 0 20px #ff0000;
+        }
+        
+        @keyframes chamberPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        .chamber.bullet {
+            background: #ff0000;
+            border-color: #fff;
+            animation: bulletSpin 0.5s ease;
+        }
+        
+        @keyframes bulletSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.5); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        /* Анимация для костей */
+        .dice-animation {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .dice {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            padding: 10px;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+            animation: rollDice 0.5s ease;
+        }
+        
+        @keyframes rollDice {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        .dot {
+            width: 16px;
+            height: 16px;
+            background: #1a1a2e;
+            border-radius: 50%;
+            margin: 2px;
+        }
+        
+        .dice-row {
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+        }
+        
+        /* Анимация для дартса */
+        .dart-animation {
+            position: relative;
+            height: 200px;
+            margin: 20px 0;
+        }
+        
+        .dartboard {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #ffd700, #cd7f32);
+            border-radius: 50%;
+            position: absolute;
+            right: 20px;
+            border: 5px solid #8b4513;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        
+        .dartboard::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #ff0000;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+        
+        .dartboard::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 15px;
+            height: 15px;
+            background: #ffd700;
+            border-radius: 50%;
+        }
+        
+        .dart-fly {
+            position: absolute;
+            left: 20px;
+            top: 60px;
+            font-size: 40px;
+            animation: throwDart 0.5s ease forwards;
+        }
+        
+        @keyframes throwDart {
+            0% { left: 20px; transform: rotate(-45deg); opacity: 1; }
+            100% { left: 140px; transform: rotate(0deg); opacity: 1; }
+        }
+        
+        .dart-hit {
+            position: absolute;
+            left: 140px;
+            top: 60px;
+            font-size: 40px;
+            animation: hitTarget 0.3s ease;
+        }
+        
+        @keyframes hitTarget {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Анимация для баскетбола */
+        .basketball-animation {
+            position: relative;
+            height: 150px;
+            margin: 20px 0;
+        }
+        
+        .ball {
+            position: absolute;
+            left: 20px;
+            top: 50px;
+            font-size: 50px;
+            animation: shootBall 0.5s ease forwards;
+        }
+        
+        @keyframes shootBall {
+            0% { left: 20px; transform: rotate(0deg); }
+            50% { left: 120px; top: 20px; transform: rotate(180deg); }
+            100% { left: 220px; top: 50px; transform: rotate(360deg); }
+        }
+        
+        .hoop {
+            position: absolute;
+            right: 20px;
+            top: 40px;
+            font-size: 50px;
+        }
+        
+        /* Анимация для монеты */
+        .coin-animation {
+            margin: 20px 0;
+            perspective: 1000px;
+        }
+        
+        .coin {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: flipCoin 1s ease;
+        }
+        
+        @keyframes flipCoin {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(180deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        .coin-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            backface-visibility: hidden;
+        }
+        
+        .coin-front {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: rotateY(0deg);
+        }
+        
+        .coin-back {
+            background: linear-gradient(135deg, #C0C0C0, #808080);
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎰 <span>CASINO 1488</span> 🎰</h1>
+        
+        <div class="balance-card">
+            <div>Твой баланс</div>
+            <div class="balance-amount" id="balance">1000</div>
+            <div>монет</div>
+        </div>
+        
+        <div class="games-grid">
+            <div class="game-card" onclick="selectGame('dice')">
+                <div class="game-icon">🎲</div>
+                <div class="game-title">Кости</div>
+                <div class="game-multiplier">x2</div>
+            </div>
+            <div class="game-card" onclick="selectGame('slots')">
+                <div class="game-icon">🎰</div>
+                <div class="game-title">Слоты</div>
+                <div class="game-multiplier">x2-10</div>
+            </div>
+            <div class="game-card" onclick="selectGame('flip')">
+                <div class="game-icon">🪙</div>
+                <div class="game-title">Орёл/Решка</div>
+                <div class="game-multiplier">x2</div>
+            </div>
+            <div class="game-card" onclick="selectGame('darts')">
+                <div class="game-icon">🎯</div>
+                <div class="game-title">Дартс</div>
+                <div class="game-multiplier">x3</div>
+            </div>
+            <div class="game-card" onclick="selectGame('basketball')">
+                <div class="game-icon">🏀</div>
+                <div class="game-title">Баскетбол</div>
+                <div class="game-multiplier">x2</div>
+            </div>
+            <div class="game-card" onclick="selectGame('roulette')">
+                <div class="game-icon">💀</div>
+                <div class="game-title">Русская рулетка</div>
+                <div class="game-multiplier">x6</div>
+            </div>
+        </div>
+        
+        <div id="gameSection" class="bet-section hidden">
+            <div class="section-title" id="gameTitle"></div>
+            
+            <!-- Dice -->
+            <div id="diceOptions" class="hidden">
+                <input type="number" id="diceBet" class="bet-input" value="50" min="1">
+                <div class="bet-buttons">
+                    <button class="bet-preset" onclick="setBet('dice', 10)">10</button>
+                    <button class="bet-preset" onclick="setBet('dice', 50)">50</button>
+                    <button class="bet-preset" onclick="setBet('dice', 100)">100</button>
+                </div>
+                <button class="play-button" onclick="playDice()">🎲 Бросить кости</button>
+            </div>
+            
+            <!-- Slots -->
+            <div id="slotsOptions" class="hidden">
+                <input type="number" id="slotsBet" class="bet-input" value="50" min="1">
+                <div class="bet-buttons">
+                    <button class="bet-preset" onclick="setBet('slots', 10)">10</button>
+                    <button class="bet-preset" onclick="setBet('slots', 50)">50</button>
+                    <button class="bet-preset" onclick="setBet('slots', 100)">100</button>
+                </div>
+                <button class="play-button" onclick="playSlots()">🎰 Крутить слоты</button>
+            </div>
+            
+            <!-- Flip -->
+            <div id="flipOptions" class="hidden">
+                <input type="number" id="flipBet" class="bet-input" value="50" min="1">
+                <div class="bet-buttons">
+                    <button class="bet-preset" onclick="setBet('flip', 10)">10</button>
+                    <button class="bet-preset" onclick="setBet('flip', 50)">50</button>
+                    <button class="bet-preset" onclick="setBet('flip', 100)">100</button>
+                </div>
+                <div class="choice-buttons">
+                    <button class="choice-button heads" onclick="playFlip('heads')">🦅 Орёл</button>
+                    <button class="choice-button tails" onclick="playFlip('tails')">🪙 Решка</button>
+                </div>
+            </div>
+            
+            <!-- Darts -->
+            <div id="dartsOptions" class="hidden">
+                <input type="number" id="dartsBet" class="bet-input" value="50" min="1">
+                <div class="bet-buttons">
+                    <button class="bet-preset" onclick="setBet('darts', 10)">10</button>
+                    <button class="bet-preset" onclick="setBet('darts', 50)">50</button>
+                    <button class="bet-preset" onclick="setBet('darts', 100)">100</button>
+                </div>
+                <button class="play-button" onclick="playDarts()">🎯 Бросить дротик</button>
+            </div>
+            
+            <!-- Basketball -->
+            <div id="basketballOptions" class="hidden">
+                <input type="number" id="basketballBet" class="bet-input" value="50" min="1">
+                <div class="bet-buttons">
+                    <button class="bet-preset" onclick="setBet('basketball', 10)">10</button>
+                    <button class="bet-preset" onclick="setBet('basketball', 50)">50</button>
+                    <button class="bet-preset" onclick="setBet('basketball', 100)">100</button>
+                </div>
+                <button class="play-button" onclick="playBasketball()">🏀 Бросить мяч</button>
+            </div>
+            
+            <!-- Russian Roulette -->
+            <div id="rouletteOptions" class="hidden">
+                <input type="number" id="rouletteBet" class="bet-input" value="50" min="1">
+                <div class="bet-buttons">
+                    <button class="bet-preset" onclick="setBet('roulette', 10)">10</button>
+                    <button class="bet-preset" onclick="setBet('roulette', 50)">50</button>
+                    <button class="bet-preset" onclick="setBet('roulette', 100)">100</button>
+                </div>
+                <button class="play-button" onclick="playRussianRoulette()">💀 Сыграть</button>
+            </div>
+            
+            <button class="back-button" onclick="hideGameSection()">← Назад</button>
+        </div>
+        
+        <div id="resultSection" class="result-area hidden">
+            <div id="resultEmoji" class="result-emoji"></div>
+            <div id="resultTitle" class="result-title"></div>
+            <div id="resultDetails" class="result-details"></div>
+            
+            <!-- Слоты анимация -->
+            <div id="slotMachine" class="slot-machine hidden">
+                <div class="slot-reel" id="slot1">🍒</div>
+                <div class="slot-reel" id="slot2">🍒</div>
+                <div class="slot-reel" id="slot3">🍒</div>
+            </div>
+            
+            <!-- Русская рулетка анимация -->
+            <div id="rouletteAnim" class="roulette-animation hidden">
+                <div class="gun">🔫</div>
+                <div class="bullet-chamber">
+                    <div class="chamber" id="ch1"></div>
+                    <div class="chamber" id="ch2"></div>
+                    <div class="chamber" id="ch3"></div>
+                    <div class="chamber" id="ch4"></div>
+                    <div class="chamber" id="ch5"></div>
+                    <div class="chamber" id="ch6"></div>
+                </div>
+            </div>
+            
+            <!-- Кости анимация -->
+            <div id="diceAnim" class="dice-animation hidden">
+                <div class="dice" id="dice1">
+                    <div class="dice-row"><div class="dot"></div></div>
+                    <div class="dice-row"><div class="dot"></div><div class="dot"></div></div>
+                    <div class="dice-row"><div class="dot"></div></div>
+                </div>
+                <div class="dice" id="dice2">
+                    <div class="dice-row"><div class="dot"></div><div class="dot"></div></div>
+                    <div class="dice-row"><div class="dot"></div></div>
+                    <div class="dice-row"><div class="dot"></div><div class="dot"></div></div>
+                </div>
+            </div>
+            
+            <!-- Дартс анимация -->
+            <div id="dartsAnim" class="dart-animation hidden">
+                <div class="dartboard"></div>
+                <div class="dart-fly" id="dartFly">🎯</div>
+                <div class="dart-hit hidden" id="dartHit">🎯</div>
+            </div>
+            
+            <!-- Баскетбол анимация -->
+            <div id="basketballAnim" class="basketball-animation hidden">
+                <div class="ball" id="ball">🏀</div>
+                <div class="hoop">🏀</div>
+            </div>
+            
+            <!-- Монета анимация -->
+            <div id="coinAnim" class="coin-animation hidden">
+                <div class="coin" id="coin">
+                    <div class="coin-face coin-front">🦅</div>
+                    <div class="coin-face coin-back">🪙</div>
+                </div>
+            </div>
+            
+            <div class="loading-spinner" id="loadingSpinner"></div>
+            <button class="play-button" onclick="hideResult()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        let userId = null;
+        let currentBalance = 1000;
+        
+        tg.expand();
+        tg.ready();
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        userId = urlParams.get('user_id');
+        
+        // Загружаем баланс при старте
+        loadBalance();
+        
+        function loadBalance() {
+            tg.sendData(JSON.stringify({ 
+                action: 'get_balance',
+                user_id: userId 
+            }));
+        }
+        
+        function setBet(game, amount) {
+            document.getElementById(game + 'Bet').value = amount;
+        }
+        
+        function selectGame(game) {
+            document.getElementById('diceOptions').classList.add('hidden');
+            document.getElementById('slotsOptions').classList.add('hidden');
+            document.getElementById('flipOptions').classList.add('hidden');
+            document.getElementById('dartsOptions').classList.add('hidden');
+            document.getElementById('basketballOptions').classList.add('hidden');
+            document.getElementById('rouletteOptions').classList.add('hidden');
+            
+            let title = '';
+            switch(game) {
+                case 'dice':
+                    title = '🎲 Кости (x2)';
+                    document.getElementById('diceOptions').classList.remove('hidden');
+                    break;
+                case 'slots':
+                    title = '🎰 Слоты (x2-10)';
+                    document.getElementById('slotsOptions').classList.remove('hidden');
+                    break;
+                case 'flip':
+                    title = '🪙 Орёл/Решка (x2)';
+                    document.getElementById('flipOptions').classList.remove('hidden');
+                    break;
+                case 'darts':
+                    title = '🎯 Дартс (x3)';
+                    document.getElementById('dartsOptions').classList.remove('hidden');
+                    break;
+                case 'basketball':
+                    title = '🏀 Баскетбол (x2)';
+                    document.getElementById('basketballOptions').classList.remove('hidden');
+                    break;
+                case 'roulette':
+                    title = '💀 Русская рулетка (x6)';
+                    document.getElementById('rouletteOptions').classList.remove('hidden');
+                    break;
+            }
+            
+            document.getElementById('gameTitle').textContent = title;
+            document.getElementById('gameSection').classList.remove('hidden');
+        }
+        
+        function hideGameSection() {
+            document.getElementById('gameSection').classList.add('hidden');
+        }
+        
+        function showLoading(text) {
+            document.getElementById('gameSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('resultEmoji').textContent = '⏳';
+            document.getElementById('resultTitle').textContent = text;
+            document.getElementById('resultDetails').textContent = '';
+            document.getElementById('loadingSpinner').classList.remove('hidden');
+            
+            // Прячем все анимации
+            document.getElementById('slotMachine').classList.add('hidden');
+            document.getElementById('rouletteAnim').classList.add('hidden');
+            document.getElementById('diceAnim').classList.add('hidden');
+            document.getElementById('dartsAnim').classList.add('hidden');
+            document.getElementById('basketballAnim').classList.add('hidden');
+            document.getElementById('coinAnim').classList.add('hidden');
+        }
+        
+        function showResult(emoji, title, details) {
+            document.getElementById('loadingSpinner').classList.add('hidden');
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultDetails').textContent = details;
+        }
+        
+        function hideResult() {
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('gameSection').classList.remove('hidden');
+            
+            // Прячем все анимации
+            document.getElementById('slotMachine').classList.add('hidden');
+            document.getElementById('rouletteAnim').classList.add('hidden');
+            document.getElementById('diceAnim').classList.add('hidden');
+            document.getElementById('dartsAnim').classList.add('hidden');
+            document.getElementById('basketballAnim').classList.add('hidden');
+            document.getElementById('coinAnim').classList.add('hidden');
+        }
+        
+        function updateBalance(amount) {
+            currentBalance += amount;
+            document.getElementById('balance').textContent = currentBalance;
+            // Сохраняем баланс в боте
+            tg.sendData(JSON.stringify({
+                action: 'update_balance',
+                balance: currentBalance
+            }));
+        }
+        
+        function sendGameResult(game, bet, won, winAmount) {
+            tg.sendData(JSON.stringify({
+                action: 'game_result',
+                game: game,
+                bet: bet,
+                won: won,
+                win_amount: winAmount
+            }));
+        }
+        
+        // ИГРЫ
+        function playDice() {
+            let bet = parseInt(document.getElementById('diceBet').value);
+            if (bet > currentBalance) {
+                alert('❌ Недостаточно монет!');
+                return;
+            }
+            
+            showLoading('🎲 Бросаем кости...');
+            document.getElementById('diceAnim').classList.remove('hidden');
+            
+            setTimeout(() => {
+                let player = Math.floor(Math.random() * 6) + 1;
+                let bot = Math.floor(Math.random() * 6) + 1;
+                
+                if (player > bot) {
+                    let win = bet * 2;
+                    updateBalance(win - bet);
+                    sendGameResult('dice', bet, true, win);
+                    showResult('🎉', 'ПОБЕДА!', `+${win} монет\nТы: ${player} | Бот: ${bot}`);
+                } else if (player < bot) {
+                    updateBalance(-bet);
+                    sendGameResult('dice', bet, false, 0);
+                    showResult('😢', 'ПРОИГРЫШ', `-${bet} монет\nТы: ${player} | Бот: ${bot}`);
+                } else {
+                    showResult('🤝', 'НИЧЬЯ', `Ставка возвращена\nТы: ${player} | Бот: ${bot}`);
+                }
+            }, 1500);
+        }
+        
+        function playSlots() {
+            let bet = parseInt(document.getElementById('slotsBet').value);
+            if (bet > currentBalance) {
+                alert('❌ Недостаточно монет!');
+                return;
+            }
+            
+            showLoading('🎰 Крутим барабаны...');
+            document.getElementById('slotMachine').classList.remove('hidden');
+            
+            let spins = 0;
+            let symbols = ['🍒', '🍋', '🍊', '🍇', '💎', '7️⃣'];
+            let interval = setInterval(() => {
+                document.getElementById('slot1').textContent = symbols[Math.floor(Math.random() * 6)];
+                document.getElementById('slot2').textContent = symbols[Math.floor(Math.random() * 6)];
+                document.getElementById('slot3').textContent = symbols[Math.floor(Math.random() * 6)];
+                spins++;
+                if (spins > 10) {
+                    clearInterval(interval);
+                    let val = Math.floor(Math.random() * 64) + 1;
+                    let win = 0, result = '';
+                    
+                    if (val == 64) {
+                        win = bet * 10;
+                        result = 'ДЖЕКПОТ!';
+                    } else if (val >= 60) {
+                        win = bet * 7;
+                        result = 'БРИЛЛИАНТЫ!';
+                    } else if (val >= 55) {
+                        win = bet * 5;
+                        result = 'БОЛЬШОЙ ВЫИГРЫШ!';
+                    } else if (val >= 48) {
+                        win = bet * 3;
+                        result = 'ХОРОШО!';
+                    } else if (val >= 40) {
+                        win = bet * 2;
+                        result = 'ВЫИГРЫШ!';
+                    } else if (val >= 30) {
+                        win = bet;
+                        result = 'НИЧЬЯ';
+                    } else {
+                        win = 0;
+                        result = 'ПРОИГРЫШ';
+                    }
+                    
+                    if (win > 0) {
+                        if (win == bet) {
+                            showResult('🔄', result, `Ставка возвращена`);
+                        } else {
+                            updateBalance(win - bet);
+                            sendGameResult('slots', bet, true, win);
+                            showResult('🎉', result, `+${win} монет`);
+                        }
+                    } else {
+                        updateBalance(-bet);
+                        sendGameResult('slots', bet, false, 0);
+                        showResult('😢', result, `-${bet} монет`);
+                    }
+                }
+            }, 100);
+        }
+        
+        function playFlip(choice) {
+            let bet = parseInt(document.getElementById('flipBet').value);
+            if (bet > currentBalance) {
+                alert('❌ Недостаточно монет!');
+                return;
+            }
+            
+            showLoading('🪙 Подбрасываем монету...');
+            document.getElementById('coinAnim').classList.remove('hidden');
+            
+            setTimeout(() => {
+                let result = Math.random() < 0.5 ? 'heads' : 'tails';
+                
+                if (choice == result) {
+                    let win = bet * 2;
+                    updateBalance(win - bet);
+                    sendGameResult('flip', bet, true, win);
+                    showResult('🎉', 'ПОБЕДА!', `+${win} монет`);
+                } else {
+                    updateBalance(-bet);
+                    sendGameResult('flip', bet, false, 0);
+                    showResult('😢', 'ПРОИГРЫШ', `-${bet} монет`);
+                }
+            }, 1500);
+        }
+        
+        function playDarts() {
+            let bet = parseInt(document.getElementById('dartsBet').value);
+            if (bet > currentBalance) {
+                alert('❌ Недостаточно монет!');
+                return;
+            }
+            
+            showLoading('🎯 Метаем дротик...');
+            document.getElementById('dartsAnim').classList.remove('hidden');
+            
+            setTimeout(() => {
+                let score = Math.floor(Math.random() * 6) + 1;
+                
+                if (score == 6) {
+                    let win = bet * 3;
+                    updateBalance(win - bet);
+                    sendGameResult('darts', bet, true, win);
+                    showResult('🎯', 'ЯБЛОЧКО!', `+${win} монет`);
+                } else if (score >= 4) {
+                    let win = bet * 2;
+                    updateBalance(win - bet);
+                    sendGameResult('darts', bet, true, win);
+                    showResult('👍', 'ХОРОШО!', `+${win} монет`);
+                } else {
+                    updateBalance(-bet);
+                    sendGameResult('darts', bet, false, 0);
+                    showResult('😢', 'МИМО', `-${bet} монет`);
+                }
+            }, 1500);
+        }
+        
+        function playBasketball() {
+            let bet = parseInt(document.getElementById('basketballBet').value);
+            if (bet > currentBalance) {
+                alert('❌ Недостаточно монет!');
+                return;
+            }
+            
+            showLoading('🏀 Бросаем мяч...');
+            document.getElementById('basketballAnim').classList.remove('hidden');
+            
+            setTimeout(() => {
+                let score = Math.floor(Math.random() * 5) + 1;
+                
+                if (score >= 4) {
+                    let win = bet * 2;
+                    updateBalance(win - bet);
+                    sendGameResult('basketball', bet, true, win);
+                    showResult('🏀', 'ГОЛ!', `+${win} монет`);
+                } else {
+                    updateBalance(-bet);
+                    sendGameResult('basketball', bet, false, 0);
+                    showResult('😢', 'МИМО', `-${bet} монет`);
+                }
+            }, 1500);
+        }
+        
+        function playRussianRoulette() {
+            let bet = parseInt(document.getElementById('rouletteBet').value);
+            if (bet > currentBalance) {
+                alert('❌ Недостаточно монет!');
+                return;
+            }
+            
+            showLoading('💀 Крутим барабан...');
+            document.getElementById('rouletteAnim').classList.remove('hidden');
+            
+            let spins = 0;
+            let interval = setInterval(() => {
+                for (let i = 1; i <= 6; i++) {
+                    document.getElementById('ch' + i).classList.remove('active');
+                }
+                document.getElementById('ch' + (Math.floor(Math.random() * 6) + 1)).classList.add('active');
+                spins++;
+                if (spins > 10) {
+                    clearInterval(interval);
+                    
+                    let bullet = Math.floor(Math.random() * 6) + 1;
+                    let chamber = Math.floor(Math.random() * 6) + 1;
+                    
+                    for (let i = 1; i <= 6; i++) {
+                        document.getElementById('ch' + i).classList.remove('active');
+                    }
+                    document.getElementById('ch' + bullet).classList.add('bullet');
+                    
+                    if (bullet == chamber) {
+                        updateBalance(-bet);
+                        sendGameResult('roulette', bet, false, 0);
+                        showResult('💀', 'БАБАХ!', `-${bet} монет`);
+                    } else {
+                        let win = bet * 6;
+                        updateBalance(win - bet);
+                        sendGameResult('roulette', bet, true, win);
+                        showResult('😇', 'ПОВЕЗЛО!', `+${win} монет`);
+                    }
+                }
+            }, 200);
+        }
+        
+        // Слушаем ответы от бота
+        tg.onEvent('webAppData', function(data) {
+            try {
+                let response = JSON.parse(data.data);
+                if (response.balance !== undefined) {
+                    currentBalance = response.balance;
+                    document.getElementById('balance').textContent = currentBalance;
+                }
+            } catch(e) {
+                console.log('Ошибка парсинга:', e);
+            }
+        });
+    </script>
+</body>
+</html>
